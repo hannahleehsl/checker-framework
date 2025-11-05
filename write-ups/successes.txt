@@ -1,0 +1,34 @@
+What worked well when using LLM support:
+
+1. Codebase Navigation and Understanding
+   - The LLM quickly understood the Checker Framework architecture by searching for relevant files
+   - Found the Signedness Checker implementation, qualifier hierarchy, and test patterns efficiently
+   - Identified the correct locations for qualifier annotations, visitor logic, and type factory updates
+
+2. Systematic Implementation
+   - The LLM created a clear TODO list to track progress through the multi-step task
+   - Followed existing patterns in the codebase (e.g., how other qualifiers are structured)
+   - Maintained consistency with existing code style and conventions
+
+3. Comprehensive Coverage
+   - Implemented all required components:
+     * Created @BitPattern qualifier annotation
+     * Updated type hierarchy (SignednessBottom)
+     * Added visitor logic for all operation types (binary, compound, unary)
+     * Created error messages
+     * Added JDK stub file for Double/Float methods
+   - Properly handled edge cases (string concatenation, bitwise operations, shifts)
+
+4. Test-Driven Approach
+   - The LLM understood the existing test file structure
+   - Correctly identified which operations should be allowed vs forbidden
+   - Enabled the test and verified implementation matches expectations
+
+5. Error Handling
+   - Created appropriate error messages matching the test expectations
+   - Ensured all error keys were properly defined and used consistently
+
+6. Documentation
+   - The LLM maintained clear documentation in code comments
+   - Followed existing Javadoc patterns for the new qualifier
+

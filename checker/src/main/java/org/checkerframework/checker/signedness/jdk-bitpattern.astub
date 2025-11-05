@@ -1,0 +1,20 @@
+package java.lang;
+
+import org.checkerframework.checker.signedness.qual.BitPattern;
+
+public class Double {
+    static @BitPattern long doubleToLongBits(double value);
+    static @BitPattern long doubleToRawLongBits(double value);
+    static double longBitsToDouble(@BitPattern long bits);
+}
+
+package java.lang;
+
+import org.checkerframework.checker.signedness.qual.BitPattern;
+
+public class Float {
+    static @BitPattern int floatToIntBits(float value);
+    static @BitPattern int floatToRawIntBits(float value);
+    static float intBitsToFloat(@BitPattern int bits);
+}
+

@@ -1,0 +1,32 @@
+What did not work well when using LLM support:
+
+1. Build System Limitations
+   - Could not actually run the test suite due to Java version requirements (needed Java 21+, system had Java 19)
+   - Had to verify correctness through code review rather than execution
+   - Could not validate that the implementation actually compiles and runs correctly
+
+2. Testing Limitations
+   - Unable to execute the full test suite to confirm all tests pass
+   - Had to rely on static analysis of code structure rather than runtime verification
+   - Could not test edge cases or integration with the broader Checker Framework
+
+3. Potential Issues Not Caught
+   - Type inference: The LLM may not have fully considered how bitwise operations on @BitPattern values should type-check (e.g., should `@BitPattern long & @Signed long` result in @BitPattern or @UnknownSignedness?)
+   - Bitwise complement: The `~` operator is handled in visitUnary but only increment/decrement are checked - need to verify bitwise complement is actually allowed
+   - Result types: Not fully verified that bitwise operations on @BitPattern values preserve @BitPattern in the result type
+
+4. Missing Context
+   - Could not review related issues (#3210, typetools/jdk#43) mentioned in the requirements
+   - May have missed important patterns or requirements from those issues
+
+5. Verification Gaps
+   - Could not check if the stub file format is correct without running the checker
+   - Could not verify that the JDK methods are properly annotated in the stub file
+   - Could not test that the checker actually recognizes the annotations from the stub file
+
+6. Integration Testing
+   - No way to test how @BitPattern interacts with other checkers (like Value Checker)
+   - Could not verify that the type hierarchy is correctly implemented at runtime
+
+Note: Many of these issues are environmental (Java version) rather than limitations of the LLM itself. With proper build environment, most of these could be resolved.
+
